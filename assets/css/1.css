@@ -1,0 +1,339 @@
+/*--------------------------------------------------------------
+# Weekly Sessions Section
+--------------------------------------------------------------*/
+
+.weekly-sessions {
+    padding: 100px 0px;
+    min-height: 100vh;
+    background-image: url(/assets/images/grid.png);
+    background-size: contain;
+}
+
+.weeks-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.weeks-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 50px;
+}
+
+.week-btn {
+    padding: 12px 25px;
+    background-color: transparent;
+    border: none;
+    border-radius: 50px;
+    color: var(--text-color);
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 0 1px 0 rgba(144, 81, 227, .5), 0 0 0.5px 0.5px rgba(141, 53, 229, .336);
+    -webkit-box-shadow: 0 0 1px 0 rgba(144, 81, 227, .5), 0 0 0.5px 0.5px rgba(141, 53, 229, .336);
+    transition: var(--transition-default);
+    -webkit-transition: var(--transition-default);
+}
+
+.week-btn:hover {
+    transform: translate(0, -0.25rem) rotate(0) skewX(0) skewY(0) scaleX(1) scaleY(1);
+    background-color: var(--primary-color);
+}
+
+.week-btn.active {
+    background: var(--primary-gradient-color);
+    color: var(--btn-color);
+}
+
+.week-content {
+    display: none;
+    background-color: transparent;
+    border-radius: 24px;
+    padding: 40px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 0 1px 0 rgba(144, 81, 227, .5), 0 0 0.5px 0.5px rgba(141, 53, 229, .336);
+    -webkit-box-shadow: 0 0 1px 0 rgba(144, 81, 227, .5), 0 0 0.5px 0.5px rgba(141, 53, 229, .336);
+    position: relative;
+    margin-top: 20px;
+}
+
+.week-content.active {
+    display: block !important;
+    animation: fadeIn 0.5s ease;
+    -webkit-animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.week-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition-default);
+    -webkit-transition: var(--transition-default);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.week-close:hover {
+    background-color: var(--primary-color);
+    transform: rotate(90deg);
+}
+
+.week-header {
+    margin-bottom: 30px;
+    text-align: center;
+    padding-right: 50px;
+}
+
+.week-header h3 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.week-header p {
+    color: var(--muted-text);
+    font-size: 1.1rem;
+}
+
+.week-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.week-info {
+    padding-right: 20px;
+}
+
+.week-info h4 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.week-info p {
+    margin-bottom: 15px;
+    color: var(--muted-text);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.week-info ul {
+    margin-left: 20px;
+    margin-bottom: 20px;
+}
+
+.week-info li {
+    margin-bottom: 10px;
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+.week-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+
+.nav-btn {
+    padding: 10px 25px;
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: 50px;
+    color: var(--btn-color);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-default);
+    -webkit-transition: var(--transition-default);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-btn:hover {
+    transform: translate(0, -0.25rem) rotate(0) skewX(0) skewY(0) scaleX(1) scaleY(1);
+    background-color: var(--secondary-color);
+}
+
+.nav-btn:disabled {
+    background-color: var(--muted-text);
+    cursor: not-allowed;
+    transform: none;
+    opacity: 0.5;
+}
+
+/* Slideshow Styles */
+.slideshow-container {
+    position: relative;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 0 1px 0 rgba(144, 81, 227, .5), 0 0 0.5px 0.5px rgba(141, 53, 229, .336);
+    -webkit-box-shadow: 0 0 1px 0 rgba(144, 81, 227, .5), 0 0 0.5px 0.5px rgba(141, 53, 229, .336);
+}
+
+.slideshow {
+    display: flex;
+    transition: transform 0.5s ease;
+    -webkit-transition: transform 0.5s ease;
+}
+
+.slide {
+    min-width: 100%;
+    position: relative;
+}
+
+.slide img {
+    width: 100%;
+    height: 350px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    border-radius: 15px;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.slideshow-nav {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    padding: 0 20px;
+}
+
+.slide-btn {
+    background: rgba(255, 255, 255, 0.7);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-default);
+    -webkit-transition: var(--transition-default);
+}
+
+.slide-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: scale(1.1);
+}
+
+.slide-dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--muted-text);
+    cursor: pointer;
+    transition: var(--transition-default);
+    -webkit-transition: var(--transition-default);
+}
+
+.dot.active {
+    background: var(--primary-color);
+    transform: scale(1.2);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .week-body {
+        grid-template-columns: 1fr;
+    }
+
+    .week-info {
+        padding-right: 0;
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .week-content {
+        padding: 25px;
+    }
+
+    .weeks-nav {
+        gap: 10px;
+    }
+
+    .week-btn {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+
+    .week-header h3 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .week-content {
+        padding: 20px;
+    }
+
+    .weeks-nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .slide img {
+        height: 250px;
+    }
+
+    .week-navigation {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-btn {
+        justify-content: center;
+    }
+
+    .week-header {
+        padding-right: 0;
+    }
+
+    .week-header h3 {
+        font-size: 1.5rem;
+    }
+}
